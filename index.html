@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PORR Service Portal</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <style>
+        body { font-family: -apple-system, sans-serif; background-color: #00305d; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 450px; margin: 0 auto; background: #ffffff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .header { background-color: #00305d; padding: 25px; text-align: center; }
+        .logo { width: 140px; height: auto; }
+        .content { padding: 20px; }
+        h1 { font-size: 1.3rem; color: #00305d; margin-bottom: 20px; text-align: center; }
+        .card { border: 1px solid #eee; border-radius: 12px; padding: 15px; margin-bottom: 20px; background: #fdfdfd; box-shadow: inset 0 0 5px rgba(0,0,0,0.02); }
+        .card-krank { border-top: 6px solid #e74c3c; }
+        .card-urlaub { border-top: 6px solid #3498db; }
+        h2 { margin-top: 0; font-size: 1.1rem; color: #2c3e50; display: flex; align-items: center; gap: 10px; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; font-size: 0.85rem; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box; margin-bottom: 10px; -webkit-appearance: none; }
+        .btn { 
+            display: block; width: 100%; padding: 16px; border: none; border-radius: 8px; 
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none;
+            box-sizing: border-box; transition: opacity 0.2s;
+        }
+        .btn-krank { background-color: #e74c3c; color: white !important; }
+        .btn-urlaub { background-color: #3498db; color: white !important; }
+        .btn-download { background-color: #ffed00; color: #00305d !important; margin-top: 10px; border: 1px solid #e1d200; }
+        .footer-info { font-size: 0.7rem; color: #999; text-align: center; margin-top: 8px; line-height: 1.2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCACfAK8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKVRVVldWlGSkZ1VlRW1lcZEZ2c3R1dnd4eXqFhoeIiZmpK7LS1t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" alt="PORR Logo">
+    </div>
+
+    <div class="content">
+        <h1>Mitarbeiter Service-Portal</h1>
+
+        <div class="card card-krank">
+            <h2>🤒 Krankschreibung</h2>
+            <label>Von:</label>
+            <input type="date" id="krankVon">
+            <label>Voraussichtlich bis:</label>
+            <input type="date" id="krankBis">
+            <a href="#" id="linkKrank" onclick="triggerMail('Krank', 'personal1@deinefirma.de,personal2@deinefirma.de', 'krankVon', 'krankBis', 'linkKrank')" class="btn btn-krank">E-Mail senden</a>
+            <div class="footer-info">Empfänger: Personalabteilung</div>
+        </div>
+
+        <div class="card card-urlaub">
+            <h2>🏖️ Urlaubsantrag</h2>
+            <label>Vom:</label>
+            <input type="date" id="urlaubVon">
+            <label>Bis einschließlich:</label>
+            <input type="date" id="urlaubBis">
+            <a href="#" id="linkUrlaub" onclick="triggerMail('Urlaub', 'chef@deinefirma.de,buero@deinefirma.de', 'urlaubVon', 'urlaubBis', 'linkUrlaub')" class="btn btn-urlaub">Antrag senden</a>
+            <div class="footer-info">Empfänger: Chef & Büro</div>
+        </div>
+
+        <a href="https://drive.google.com/uc?export=download&id=DEINE_ID" target="_blank" class="btn btn-download">
+            📥 Datei-Download (Drive)
+        </a>
+    </div>
+</div>
+
+<script>
+    function triggerMail(typ, empf, idVon, idBis, linkId) {
+        const vRaw = document.getElementById(idVon).value;
+        const bRaw = document.getElementById(idBis).value;
+
+        if (!vRaw || !bRaw) {
+            alert("Bitte Zeitraum auswählen!");
+            return false;
+        }
+
+        const format = (d) => d.split('-').reverse().join('.');
+        const von = format(vRaw);
+        const bis = format(bRaw);
+
+        const subject = typ + " Meldung - " + von + " bis " + bis;
+        const body = "Hallo,\n\nhiermit sende ich meine Meldung für den Typ: " + typ + ".\n\nZeitraum: " + von + " bis " + bis + "\n\nBitte um Bestätigung.";
+
+        // Wir setzen den href des Links direkt vor dem Auslösen
+        const mailtoUri = "mailto:" + empf + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        document.getElementById(linkId).href = mailtoUri;
+        
+        return true;
+    }
+</script>
+
+</body>
+</html>
